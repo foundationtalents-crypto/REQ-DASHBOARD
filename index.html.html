@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>Tutor Requisitions Dashboard</title>
+<script src='https://cdn.plot.ly/plotly-2.35.2.min.js'></script>
+<style>
+body { font-family: Arial, sans-serif; background: #f6f8fb; color: #1f2937; margin: 0; padding: 24px; }
+.container { max-width: 1400px; margin: 0 auto; }
+.header { margin-bottom: 20px; }
+.header h1 { margin: 0; color: #0f172a; }
+.header p { margin: 8px 0 0 0; color: #475569; }
+.section { background: white; border-radius: 18px; padding: 20px; margin-bottom: 22px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06); }
+.section h2 { margin: 0 0 16px 0; font-size: 22px; color: #0f172a; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.kpi-card { background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%); border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; }
+.kpi-label { color: #64748b; font-size: 14px; margin-bottom: 8px; }
+.kpi-value { color: #0f172a; font-size: 34px; font-weight: 700; }
+.two-col { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; align-items: start; }
+.table-wrap { overflow-x: auto; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table-wrap th { background: #eff6ff; color: #1e3a8a; text-align: left; padding: 12px; border-bottom: 1px solid #dbeafe; }
+.table-wrap td { padding: 12px; border-bottom: 1px solid #e5e7eb; }
+.table-wrap tr:nth-child(even) { background: #fafcff; }
+.chart-box { height: 420px; }
+.footer-note { color: #64748b; font-size: 13px; margin-top: 8px; }
+@media (max-width: 1100px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .two-col { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .kpi-grid { grid-template-columns: 1fr; } body { padding: 14px; } }
+</style>
+</head>
+<body>
+<div class='container'>
+  <div class='header'>
+    <h1>Tutor Requisitions Dashboard</h1>
+    <p>Overview of requisition volume, fulfillment outcomes, and time-to-fill performance.</p>
+  </div>
+
+  <div class='section'>
+    <h2>Section 1 — Summary KPIs</h2>
+    <div class='kpi-grid'>
+      <div class='kpi-card'><div class='kpi-label'>Total Requisitions</div><div class='kpi-value'>123</div></div>
+      <div class='kpi-card'><div class='kpi-label'>Total Filled Requisitions</div><div class='kpi-value'>113</div></div>
+      <div class='kpi-card'><div class='kpi-label'>Total Skipped Requisitions</div><div class='kpi-value'>10</div></div>
+      <div class='kpi-card'><div class='kpi-label'>Overall Avg Time to Fill</div><div class='kpi-value'>06:49</div></div>
+    </div>
+    <div class='footer-note'>Average time to fill is calculated only for requisitions with status Filled.</div>
+  </div>
+
+  <div class='section'>
+    <h2>Section 2 — CRO-Wise Analysis</h2>
+    <div class='two-col'>
+      <div><div id='cro_chart' class='chart-box'></div></div>
+      <div class='table-wrap'><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>CRO Name</th>
+      <th>Total Requisitions</th>
+      <th>Filled</th>
+      <th>Skipped</th>
+      <th>Avg Time to Fill (HH:MM)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Hadiya Madathil</td>
+      <td>33</td>
+      <td>31</td>
+      <td>2</td>
+      <td>05:36</td>
+    </tr>
+    <tr>
+      <td>Risvana NK</td>
+      <td>15</td>
+      <td>15</td>
+      <td>0</td>
+      <td>05:06</td>
+    </tr>
+    <tr>
+      <td>Jahana Shirin</td>
+      <td>12</td>
+      <td>12</td>
+      <td>0</td>
+      <td>05:37</td>
+    </tr>
+    <tr>
+      <td>Saadiya Nuvaira TK</td>
+      <td>12</td>
+      <td>12</td>
+      <td>0</td>
+      <td>07:24</td>
+    </tr>
+    <tr>
+      <td>Vaisaly K</td>
+      <td>10</td>
+      <td>9</td>
+      <td>1</td>
+      <td>08:12</td>
+    </tr>
+    <tr>
+      <td>Ashin Nehla V</td>
+      <td>10</td>
+      <td>7</td>
+      <td>3</td>
+      <td>14:18</td>
+    </tr>
+    <tr>
+      <td>Irfana Parvi. V</td>
+      <td>8</td>
+      <td>7</td>
+      <td>1</td>
+      <td>08:46</td>
+    </tr>
+    <tr>
+      <td>Sneha Priya</td>
+      <td>8</td>
+      <td>7</td>
+      <td>1</td>
+      <td>07:53</td>
+    </tr>
+    <tr>
+      <td>Najwa P K</td>
+      <td>6</td>
+      <td>6</td>
+      <td>0</td>
+      <td>02:11</td>
+    </tr>
+    <tr>
+      <td>Amrutha P</td>
+      <td>4</td>
+      <td>3</td>
+      <td>1</td>
+      <td>07:39</td>
+    </tr>
+    <tr>
+      <td>Sneha</td>
+      <td>2</td>
+      <td>1</td>
+      <td>1</td>
+      <td>20:29</td>
+    </tr>
+    <tr>
+      <td>Fathima Rushni P</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>Mariyam Shirin</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>00:59</td>
+    </tr>
+    <tr>
+      <td>SHAHNA SHERIN</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>01:33</td>
+    </tr>
+  </tbody>
+</table></div>
+    </div>
+  </div>
+
+  <div class='section'>
+    <h2>Section 3 — Subject-Wise Analysis</h2>
+    <div class='two-col'>
+      <div><div id='subject_chart' class='chart-box'></div></div>
+      <div class='table-wrap'><table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Subject</th>
+      <th>Total Requisitions</th>
+      <th>Filled</th>
+      <th>Skipped</th>
+      <th>Avg Time to Fill (HH:MM)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>English</td>
+      <td>62</td>
+      <td>58</td>
+      <td>4</td>
+      <td>07:39</td>
+    </tr>
+    <tr>
+      <td>Hindi</td>
+      <td>25</td>
+      <td>22</td>
+      <td>3</td>
+      <td>03:00</td>
+    </tr>
+    <tr>
+      <td>Maths</td>
+      <td>12</td>
+      <td>12</td>
+      <td>0</td>
+      <td>05:56</td>
+    </tr>
+    <tr>
+      <td>Malayalam</td>
+      <td>9</td>
+      <td>9</td>
+      <td>0</td>
+      <td>11:54</td>
+    </tr>
+    <tr>
+      <td>French</td>
+      <td>9</td>
+      <td>7</td>
+      <td>2</td>
+      <td>05:28</td>
+    </tr>
+    <tr>
+      <td>Arabic</td>
+      <td>6</td>
+      <td>5</td>
+      <td>1</td>
+      <td>13:12</td>
+    </tr>
+  </tbody>
+</table></div>
+    </div>
+  </div>
+
+  <div class='section'>
+    <h2>Section 4 — Month-Wise Trend</h2>
+    <div id='month_chart' class='chart-box'></div>
+  </div>
+</div>
+<script>
+var croData = [{'CRO': 'Hadiya Madathil', 'total_requisitions': 33}, {'CRO': 'Risvana NK', 'total_requisitions': 15}, {'CRO': 'Jahana Shirin', 'total_requisitions': 12}, {'CRO': 'Saadiya Nuvaira TK', 'total_requisitions': 12}, {'CRO': 'Vaisaly K', 'total_requisitions': 10}, {'CRO': 'Ashin Nehla V', 'total_requisitions': 10}, {'CRO': 'Irfana Parvi. V', 'total_requisitions': 8}, {'CRO': 'Sneha Priya', 'total_requisitions': 8}, {'CRO': 'Najwa P K', 'total_requisitions': 6}, {'CRO': 'Amrutha P', 'total_requisitions': 4}, {'CRO': 'Sneha', 'total_requisitions': 2}, {'CRO': 'Fathima Rushni P', 'total_requisitions': 1}, {'CRO': 'Mariyam Shirin', 'total_requisitions': 1}, {'CRO': 'SHAHNA SHERIN', 'total_requisitions': 1}];
+var subjectData = [{'SUBJECT': 'English', 'total_requisitions': 62}, {'SUBJECT': 'Hindi', 'total_requisitions': 25}, {'SUBJECT': 'Maths', 'total_requisitions': 12}, {'SUBJECT': 'Malayalam', 'total_requisitions': 9}, {'SUBJECT': 'French', 'total_requisitions': 9}, {'SUBJECT': 'Arabic', 'total_requisitions': 6}];
+var monthData = [{'month_text': 'Jan 2026', 'requisition_count': 3}, {'month_text': 'Feb 2026', 'requisition_count': 2}, {'month_text': 'Apr 2026', 'requisition_count': 111}, {'month_text': 'Jul 2026', 'requisition_count': 2}, {'month_text': 'Aug 2026', 'requisition_count': 2}, {'month_text': 'Sep 2026', 'requisition_count': 1}, {'month_text': 'Nov 2026', 'requisition_count': 2}];
+
+Plotly.newPlot('cro_chart', [{
+  x: croData.map(function(d) { return d.CRO; }),
+  y: croData.map(function(d) { return d.total_requisitions; }),
+  type: 'bar',
+  marker: { color: '#3b82f6' },
+  hovertemplate: '%{x}<br>Requisitions: %{y}<extra></extra>'
+}], {
+  margin: { l: 50, r: 20, t: 20, b: 110 },
+  paper_bgcolor: 'white',
+  plot_bgcolor: 'white',
+  xaxis: { tickangle: -35, title: 'CRO' },
+  yaxis: { title: 'Requisition Count', gridcolor: '#e5e7eb' },
+  showlegend: false
+}, {displayModeBar: false, responsive: true});
+
+Plotly.newPlot('subject_chart', [{
+  x: subjectData.map(function(d) { return d.SUBJECT; }),
+  y: subjectData.map(function(d) { return d.total_requisitions; }),
+  type: 'bar',
+  marker: { color: '#14b8a6' },
+  hovertemplate: '%{x}<br>Requisitions: %{y}<extra></extra>'
+}], {
+  margin: { l: 50, r: 20, t: 20, b: 60 },
+  paper_bgcolor: 'white',
+  plot_bgcolor: 'white',
+  xaxis: { title: 'Subject' },
+  yaxis: { title: 'Requisition Count', gridcolor: '#e5e7eb' },
+  showlegend: false
+}, {displayModeBar: false, responsive: true});
+
+Plotly.newPlot('month_chart', [{
+  x: monthData.map(function(d) { return d.month_text; }),
+  y: monthData.map(function(d) { return d.requisition_count; }),
+  type: 'scatter',
+  mode: 'lines+markers',
+  line: { color: '#8b5cf6', width: 3 },
+  marker: { color: '#8b5cf6', size: 8 },
+  hovertemplate: '%{x}<br>Requisitions: %{y}<extra></extra>'
+}], {
+  margin: { l: 50, r: 20, t: 20, b: 60 },
+  paper_bgcolor: 'white',
+  plot_bgcolor: 'white',
+  xaxis: { title: 'Month' },
+  yaxis: { title: 'Requisition Count', gridcolor: '#e5e7eb' },
+  showlegend: false
+}, {displayModeBar: false, responsive: true});
+</script>
+</body>
+</html>
